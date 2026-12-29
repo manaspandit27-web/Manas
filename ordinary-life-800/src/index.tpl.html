@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An ordinary life, 800 AD</title>
+<meta name="claude:search" content="A small cinema with three narrated explainer films about ordinary people in Tang China around the year 800: a city that locked its streets every night, a charcoal seller who hoped for colder weather, and what life expectancy really meant. Pick a film, watch it with captions, then read how the numbers were worked out and where they come from. Dark red page with film stills, like a documentary series site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Archivo:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#5c120c;color:#fbeedb;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:24px}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+header p{margin:0;max-width:46ch;color:#f3cdb0}
+#stage{position:relative;aspect-ratio:16/9;background:#120605;overflow:hidden}
+video{width:100%;height:100%;display:block;background:#120605}
+#go{position:absolute;inset:0;width:100%;border:0;padding:0;background:center/cover no-repeat;color:inherit;font:inherit;cursor:pointer;text-align:left}
+#go span{position:absolute;left:clamp(14px,3vw,36px);bottom:clamp(14px,3vw,32px);background:#fbeedb;color:#5c120c;font-weight:700;padding:12px 22px;font-size:17px}
+#go:hover span{background:#fff}
+#msg{position:absolute;left:14px;top:12px;background:#120605cc;padding:5px 10px;font-size:14px}#msg:empty{display:none}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);margin-top:clamp(8px,1.6vw,20px)}
+.pick button{appearance:none;border:0;padding:0 0 14px;background:#7a1c13;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fbeedb;color:#4a0e09}
+.pick img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pick b{display:block;font:600 clamp(16px,2vw,23px)/1.12 Newsreader,Georgia,serif;padding:12px 14px 4px}
+.pick small{display:block;padding:0 14px;font-size:14px;opacity:.85}
+:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}
+#notes{background:#fbeedb;color:#2c0d08}
+#notes .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+#lead{font:400 clamp(19px,2vw,23px)/1.4 Newsreader,Georgia,serif;margin:16px 0 0}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid #c9977a}
+dt{font:600 30px/1 Newsreader,Georgia,serif;color:#9c2316}dd{margin:0}
+#src{background:#f0d9bd;color:#2c0d08}#src ul{columns:2;column-gap:48px;padding-left:18px;margin:18px 0 0}#src li{break-inside:avoid;margin-bottom:9px}#src a{color:#7a1c13}
+#src p{max-width:75ch}
+@media(max-width:760px){#notes .in{grid-template-columns:minmax(0,1fr)}#src ul{columns:1}.pick small{display:none}.pick b{font-size:15px;padding:9px 9px 0}dl div{grid-template-columns:minmax(0,7rem) minmax(0,1fr)}dt{font-size:24px}}
+</style></head><body>
+<div class="band"><div class="in">
+<header><h1>An ordinary life, 800 AD</h1><p>Three short films about people in Tang China who never made it into the history books by name.</p></header>
+<div id="stage"><video id="v" playsinline controls></video><button id="go"><span>Play</span></button><div id="msg" role="status"></div></div>
+<div class="pick" id="pick"></div>
+</div></div>
+<section class="band" id="notes"><div class="in"><div><h2 id="t"></h2><p id="lead"></p></div><dl id="facts"></dl></div></section>
+<section class="band" id="src"><div class="in"><h2>How sure is any of this?</h2>
+<p>The quotes are our own translations from the Chinese texts below. The city follows the surveyed plan, but its houses, people and streets are reconstructions. The drum's tempo was never written down, so the walking maths assumes one beat a second. Nobody kept Tang death records, so the third film borrows Swedish ones from the 1750s and says so. Voices and score are computer-made.</p>
+<ul id="links"></ul></div></section>
+<script>
+{
+let F=[];
+const $=i=>document.getElementById(i),v=$("v"),go=$("go"),msg=$("msg");let run=0,cur=0;
+const mmss=s=>Math.floor(s/60)+" min "+Math.round(s%60)+" s";
+const pick=()=>$("pick").innerHTML=F.map((f,i)=>`<button id="film-${i+1}" aria-pressed="false"><img src="${f.id}.jpg" alt=""><b>${f.t}</b><small>${mmss(f.d)}</small></button>`).join("");
+$("links").innerHTML=[["https://zh.wikisource.org/wiki/新唐書/卷049上","New History of the Tang, on the dusk and dawn drums"],["https://zh.wikisource.org/wiki/唐律疏議/卷第二十六","Tang Code with Commentary, article 406, the curfew"],["https://zh.wikisource.org/wiki/任氏傳","Shen Jiji, The Tale of Miss Ren, 781"],["https://zh.wikisource.org/wiki/賣炭翁","Bai Juyi, The Old Charcoal Seller, about 809"],["https://zh.wikisource.org/wiki/順宗實錄/卷二","Veritable Records of Shunzong, on the Palace Market"],["https://zh.wikisource.org/wiki/祭十二郎文","Han Yu, Elegy for Twelfth Nephew, 803"],["https://zh.wikisource.org/wiki/觀刈麥","Bai Juyi, Watching the Wheat Harvest, 807"],["https://doi.org/10.1111/j.1728-4457.2007.00171.x","Gurven and Kaplan, Longevity Among Hunter-Gatherers, 2007"],["https://childmortality.org","UN estimates of child mortality today"],["https://www.metmuseum.org/art/collection","Tang tomb figurines, The Met, Open Access"]].map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join("");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function show(i){cur=i;run++;v.pause();v.removeAttribute("src");v.textContent="";v.load();const f=F[i];go.hidden=false;go.style.backgroundImage=`url(${f.id}.jpg)`;msg.textContent="";$("t").textContent=f.t;$("lead").textContent=f.lead;$("facts").innerHTML=f.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");F.forEach((_,k)=>$("film-"+(k+1)).setAttribute("aria-pressed",k===i))}
+// Every part is a playable mp4: a header, then whole fragments. Drop the repeated header from parts after the first.
+function body(o){let i=0;const d=new DataView(o.buffer);while(i<o.length){const t=String.fromCharCode(...o.subarray(i+4,i+8));if(t!=="ftyp"&&t!=="moov")break;i+=d.getUint32(i)}return o.subarray(i)}
+async function part(f,k,me){const r=await fetch(`${f.id}.${k}.mp4`);if(!r.ok)throw Error("part "+k+" "+r.status);const o=new Uint8Array(await r.arrayBuffer());if(me!==run)throw 0;return k?body(o):o}
+const MS=window.ManagedMediaSource||window.MediaSource;
+async function play(){const f=F[cur],me=++run,live=()=>me===run;go.hidden=true;msg.textContent="Loading";
+ v.textContent="";const tr=document.createElement("track");Object.assign(tr,{kind:"captions",label:"English",srclang:"en",src:f.id+".vtt"});v.append(tr);
+ try{
+  if(MS&&MS.isTypeSupported(f.mime)){
+   const ms=new MS;v.disableRemotePlayback=true;v.src=URL.createObjectURL(ms);v.play().catch(()=>{});
+   await new Promise(r=>ms.addEventListener("sourceopen",r,{once:true}));
+   const sb=ms.addSourceBuffer(f.mime),op=fn=>new Promise((r,j)=>{sb.onupdateend=r;sb.onerror=j;fn()});ms.duration=f.d;
+   const end=k=>Math.min(f.d,(k+1)*f.step),has=k=>{const b=v.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=k*f.step+.4&&b.end(i)>=end(k)-.4)return true;return false};
+   // Keep about 75 s loaded ahead of the playhead, wherever the viewer jumps to, and drop what is far behind it.
+   while(live()){const t=v.currentTime;let k=Math.min(f.n-1,Math.floor(t/f.step));while(k<f.n&&has(k))k++;
+    if(k>=f.n){if(ms.readyState==="open")ms.endOfStream();await sleep(500);continue}
+    if(k*f.step>t+75){await sleep(500);continue}
+    const d=await part(f,k,me);
+    if(v.currentTime>90)await op(()=>sb.remove(0,v.currentTime-60));
+    for(;;){try{await op(()=>sb.appendBuffer(d));break}catch(e){if(!e||e.name!=="QuotaExceededError")throw e;if(v.currentTime>8)await op(()=>sb.remove(0,v.currentTime-5));await sleep(1500);if(!live())return}}
+    msg.textContent=""}
+  }else{const b=[];for(let k=0;k<f.n;k++){b.push(await part(f,k,me));msg.textContent=`Loading ${Math.round(100*(k+1)/f.n)}%`}
+   v.src=URL.createObjectURL(new Blob(b,{type:"video/mp4"}));msg.textContent="";v.play().catch(()=>{})}
+ }catch(e){if(live()){msg.textContent="The film stopped loading. Press play to try again.";go.hidden=false}}}
+go.addEventListener("click",play);F=/*MANIFEST*/[];pick();F.forEach((_,i)=>$("film-"+(i+1)).addEventListener("click",()=>{show(i);play();scrollTo({top:0,behavior:"smooth"})}));show(0);
+
+}
+</script></body></html>

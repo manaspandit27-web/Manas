@@ -1,0 +1,569 @@
+1
+00:00:00,600 --> 00:00:03,750
+There's an old man standing in
+the mud outside a market gate.
+
+2
+00:00:04,320 --> 00:00:05,230
+It's the middle of winter.
+
+3
+00:00:05,820 --> 00:00:09,410
+His clothes are thin. And he is
+praying for the weather to get colder.
+
+4
+00:00:10,289 --> 00:00:12,949
+That's not a riddle. It's
+a line from a real poem,
+
+5
+00:00:12,969 --> 00:00:15,586
+written around the year eight oh nine.
+
+6
+00:00:15,636 --> 00:00:18,386
+<i>Pity him. The clothes
+on his back are thin.</i>
+
+7
+00:00:18,736 --> 00:00:23,246
+<i>Yet he worries that charcoal is cheap,
+and wishes the sky were colder.</i>
+
+8
+00:00:24,052 --> 00:00:26,042
+Why would a freezing man want more cold?
+
+9
+00:00:26,652 --> 00:00:29,142
+The answer takes some
+physics, some economics,
+
+10
+00:00:29,412 --> 00:00:31,722
+and one very angry farmer with a donkey.
+
+11
+00:00:37,010 --> 00:00:41,220
+We don't know his name. The poet Bai
+Juyi only tells us what he looks like.
+
+12
+00:00:41,514 --> 00:00:44,884
+<i>He cuts wood and burns charcoal
+in the southern mountains.</i>
+
+13
+00:00:45,494 --> 00:00:48,814
+<i>A face full of dust and
+ash, the colour of smoke.</i>
+
+14
+00:00:48,834 --> 00:00:52,324
+<i>Grey at the temples.
+Ten black fingers.</i>
+
+15
+00:00:53,189 --> 00:00:56,599
+His customers live in Chang’an,
+the capital of Tang China.
+
+16
+00:00:56,829 --> 00:01:00,339
+A million people, who all need
+to cook dinner and not freeze.
+
+17
+00:01:00,980 --> 00:01:02,750
+And here is the first strange thing.
+
+18
+00:01:03,260 --> 00:01:04,870
+This man starts with firewood.
+
+19
+00:01:05,120 --> 00:01:07,410
+Firewood burns. He could just sell it.
+
+20
+00:01:07,960 --> 00:01:11,270
+Instead he stacks it, buries
+it in earth, sets it on fire,
+
+21
+00:01:11,380 --> 00:01:12,930
+and starves it of air for days.
+
+22
+00:01:13,534 --> 00:01:14,664
+What comes out is charcoal.
+
+23
+00:01:15,174 --> 00:01:16,304
+And it's a terrible deal.
+
+24
+00:01:16,834 --> 00:01:21,044
+A kiln like that turns about five kilos
+of wood into one kilo of charcoal.
+
+25
+00:01:21,814 --> 00:01:25,364
+Around sixty percent of the energy
+he chopped down goes up in smoke.
+
+26
+00:01:25,975 --> 00:01:27,625
+So why on Earth would you do that?
+
+27
+00:01:28,472 --> 00:01:31,812
+Because of the road. The mountains
+are about twenty five kilometres
+
+28
+00:01:31,832 --> 00:01:36,282
+south of the city. An ox walks at
+about three kilometres an hour.
+
+29
+00:01:36,592 --> 00:01:38,622
+And a cart can only carry so much.
+
+30
+00:01:39,101 --> 00:01:42,311
+A kilo of dry firewood holds
+about fifteen megajoules.
+
+31
+00:01:42,661 --> 00:01:45,281
+A kilo of charcoal holds nearly thirty.
+
+32
+00:01:45,301 --> 00:01:47,911
+Same cart. Same ox. Same road.
+
+33
+00:01:48,281 --> 00:01:49,031
+Twice the heat.
+
+34
+00:01:49,591 --> 00:01:51,361
+The old man isn't selling heat.
+
+35
+00:01:51,631 --> 00:01:53,361
+He's selling heat that can travel.
+
+36
+00:01:53,994 --> 00:01:55,984
+The poem even tells us how much.
+
+37
+00:01:56,494 --> 00:01:58,994
+His cart holds more than a thousand jin.
+
+38
+00:01:59,014 --> 00:02:01,804
+That's about six hundred
+and sixty kilos of charcoal.
+
+39
+00:02:02,256 --> 00:02:05,166
+To make it, he had to cut more
+than three tonnes of wood.
+
+40
+00:02:05,676 --> 00:02:09,656
+By hand. And the energy on that one
+cart would run a modern American
+
+41
+00:02:09,676 --> 00:02:11,406
+home for about six months.
+
+42
+00:02:11,936 --> 00:02:14,166
+So he's standing next
+to half a year of heat.
+
+43
+00:02:14,536 --> 00:02:17,286
+And he is shivering. Why
+doesn't he just burn some?
+
+44
+00:02:18,206 --> 00:02:21,096
+Because every lump he burns
+is a lump he can't sell.
+
+45
+00:02:21,413 --> 00:02:23,903
+<i>The money from the
+charcoal, what is it for?</i>
+
+46
+00:02:24,433 --> 00:02:27,363
+<i>The clothes on his body,
+and the food in his mouth.</i>
+
+47
+00:02:28,180 --> 00:02:29,450
+Now you can see the trap.
+
+48
+00:02:29,780 --> 00:02:32,610
+Let's draw it. Along the
+bottom, the temperature outside.
+
+49
+00:02:33,213 --> 00:02:35,583
+As it gets colder, his body suffers more.
+
+50
+00:02:36,053 --> 00:02:39,513
+That's this line. But as it gets
+colder, everyone in the city wants
+
+51
+00:02:39,533 --> 00:02:41,123
+charcoal, and the price climbs.
+
+52
+00:02:41,693 --> 00:02:42,523
+That's this one.
+
+53
+00:02:42,957 --> 00:02:45,707
+A warm winter is
+comfortable, and he starves.
+
+54
+00:02:46,077 --> 00:02:48,047
+A brutal winter hurts, and he eats.
+
+55
+00:02:48,557 --> 00:02:51,947
+The two things keeping him alive
+are pulling in opposite directions.
+
+56
+00:02:52,277 --> 00:02:55,587
+So he looks at the sky, and he
+picks the one that feeds him.
+
+57
+00:02:56,272 --> 00:02:57,542
+And then he gets his wish.
+
+58
+00:02:58,168 --> 00:03:01,378
+<i>In the night, outside the
+city, a foot of snow.</i>
+
+59
+00:03:02,188 --> 00:03:06,198
+<i>At dawn he drives the charcoal
+cart along the frozen ruts.</i>
+
+60
+00:03:06,775 --> 00:03:09,545
+<i>The ox is worn out.
+The man is hungry.</i>
+
+61
+00:03:09,955 --> 00:03:11,505
+<i>The sun is already high.</i>
+
+62
+00:03:12,135 --> 00:03:15,465
+<i>Outside the south gate of the
+market, they rest in the mud.</i>
+
+63
+00:03:16,317 --> 00:03:17,787
+It's the best day of his year.
+
+64
+00:03:18,357 --> 00:03:23,067
+Fresh snow, a full cart, a million cold
+customers on the other side of that wall.
+
+65
+00:03:23,577 --> 00:03:25,747
+And two men on horseback come trotting up.
+
+66
+00:03:26,242 --> 00:03:28,832
+<i>A messenger in yellow.
+A boy in white.</i>
+
+67
+00:03:29,282 --> 00:03:32,812
+<i>They hold up a document, and
+say, by order of the emperor.</i>
+
+68
+00:03:33,182 --> 00:03:35,542
+<i>They turn the cart
+around, shout at the ox,</i>
+
+69
+00:03:35,562 --> 00:03:36,932
+<i>and lead it north.</i>
+
+70
+00:03:37,708 --> 00:03:40,678
+North is the palace.
+This is a real system.
+
+71
+00:03:40,968 --> 00:03:42,598
+It was called the Palace Market.
+
+72
+00:03:43,068 --> 00:03:45,338
+In theory, the emperor's
+staff went shopping.
+
+73
+00:03:45,928 --> 00:03:48,488
+In practice, hundreds of
+agents worked the markets,
+
+74
+00:03:48,508 --> 00:03:51,178
+and nobody dared ask to see their papers.
+
+75
+00:03:51,770 --> 00:03:54,590
+The official record says they would
+hand over goods worth a hundred
+
+76
+00:03:54,610 --> 00:03:57,660
+coins, and take goods
+worth several thousand.
+
+77
+00:03:58,230 --> 00:03:59,700
+That's pennies on the dollar.
+
+78
+00:04:00,253 --> 00:04:04,133
+<i>A whole cart of charcoal,
+more than a thousand jin.</i>
+
+79
+00:04:04,153 --> 00:04:06,793
+<i>Half a bolt of red gauze
+and ten feet of silk,</i>
+
+80
+00:04:06,813 --> 00:04:10,263
+<i>tied to the ox's head.
+That was the price.</i>
+
+81
+00:04:11,556 --> 00:04:13,186
+You could say, it's only a poem.
+
+82
+00:04:13,836 --> 00:04:17,686
+Poets make things up. But the palace's
+own chronicle has another case.
+
+83
+00:04:17,956 --> 00:04:18,766
+This one happened.
+
+84
+00:04:19,269 --> 00:04:22,859
+A farmer comes to the city with
+a donkey, loaded with firewood.
+
+85
+00:04:23,289 --> 00:04:25,139
+A palace agent takes the wood.
+
+86
+00:04:25,429 --> 00:04:27,079
+He hands over a few feet of silk.
+
+87
+00:04:27,509 --> 00:04:29,039
+Then he demands a gate fee.
+
+88
+00:04:29,449 --> 00:04:32,199
+Then he demands the donkey,
+to carry the wood inside.
+
+89
+00:04:32,928 --> 00:04:34,338
+The farmer starts to cry.
+
+90
+00:04:34,708 --> 00:04:36,138
+He tries to give the silk back.
+
+91
+00:04:36,448 --> 00:04:38,638
+The agent says no. We need your donkey.
+
+92
+00:04:39,008 --> 00:04:40,238
+And the farmer says this.
+
+93
+00:04:40,710 --> 00:04:43,460
+<i>I have a father and a
+mother, a wife and children.</i>
+
+94
+00:04:44,030 --> 00:04:45,750
+<i>They are waiting for
+this so they can eat.</i>
+
+95
+00:04:45,770 --> 00:04:48,980
+<i>I gave you the wood.
+I asked for nothing.</i>
+
+96
+00:04:49,390 --> 00:04:50,920
+<i>And you still won't let me go.</i>
+
+97
+00:04:51,250 --> 00:04:53,060
+<i>All I have left is to die.</i>
+
+98
+00:04:53,759 --> 00:04:54,869
+And then he punched him.
+
+99
+00:04:56,014 --> 00:04:57,684
+He was arrested, obviously.
+
+100
+00:04:58,334 --> 00:05:00,504
+The case went all the
+way up to the emperor.
+
+101
+00:05:00,754 --> 00:05:02,704
+And the emperor took the farmer's side.
+
+102
+00:05:02,974 --> 00:05:06,184
+He fired the agent, and gave
+the farmer ten bolts of silk.
+
+103
+00:05:06,794 --> 00:05:08,144
+And then he changed nothing.
+
+104
+00:05:08,494 --> 00:05:11,204
+The Palace Market carried
+on exactly as before.
+
+105
+00:05:12,105 --> 00:05:15,175
+Now, pull back. Because this
+was never about one cart.
+
+106
+00:05:15,905 --> 00:05:19,195
+Suppose each person in the city
+needs half a tonne of wood a year.
+
+107
+00:05:19,445 --> 00:05:20,415
+That's a low guess.
+
+108
+00:05:20,866 --> 00:05:24,226
+For a million people, that's
+five hundred thousand tonnes.
+
+109
+00:05:24,246 --> 00:05:26,856
+In carts like his, about
+two thousand a day.
+
+110
+00:05:27,366 --> 00:05:27,836
+Every day.
+
+111
+00:05:28,421 --> 00:05:31,921
+To grow that much wood, year after
+year, you would need a forest
+
+112
+00:05:31,941 --> 00:05:34,471
+fifteen times the size of the city itself.
+
+113
+00:05:35,062 --> 00:05:37,292
+This is what an ancient city really is.
+
+114
+00:05:37,562 --> 00:05:40,332
+Not walls and palaces. It's a fire.
+
+115
+00:05:40,802 --> 00:05:44,892
+And it goes out unless two thousand people
+a day walk in from the hills to feed it.
+
+116
+00:05:45,664 --> 00:05:49,324
+The Palace Market was finally
+banned in eight oh five.
+
+117
+00:05:49,344 --> 00:05:51,824
+Bai Juyi wrote his poem
+about four years later,
+
+118
+00:05:51,844 --> 00:05:54,194
+about something that was already over.
+
+119
+00:05:54,644 --> 00:05:56,794
+Maybe he wanted to make
+sure it stayed that way.
+
+120
+00:05:57,357 --> 00:05:59,587
+He never tells us what
+happened to the old man.
+
+121
+00:06:00,097 --> 00:06:03,987
+The poem just stops, with a
+strip of red silk tied to an ox.
+
+122
+00:06:04,718 --> 00:06:06,858
+But children in China
+still learn it by heart.
+
+123
+00:06:06,878 --> 00:06:12,388
+Twelve hundred years on, almost nobody can
+name the officials who ran that market.
+
+124
+00:06:12,858 --> 00:06:16,028
+Millions of people know about
+the man with ten black fingers,
+
+125
+00:06:16,218 --> 00:06:18,608
+who looked at the sky, and hoped for snow.

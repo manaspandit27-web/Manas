@@ -1,0 +1,574 @@
+1
+00:00:02,400 --> 00:00:04,240
+It is the year eight hundred.
+
+2
+00:00:04,260 --> 00:00:05,990
+You live in the biggest city on Earth.
+
+3
+00:00:06,260 --> 00:00:08,690
+And somewhere in the distance,
+you just heard a drum.
+
+4
+00:00:09,291 --> 00:00:11,581
+That drum is going to
+beat eight hundred times.
+
+5
+00:00:12,151 --> 00:00:14,641
+When it stops, every
+street in the city closes.
+
+6
+00:00:15,172 --> 00:00:18,512
+If you are still out there, the law
+says exactly what happens to you.
+
+7
+00:00:18,532 --> 00:00:20,442
+Twenty strokes with a rod.
+
+8
+00:00:21,045 --> 00:00:23,695
+So here is the problem.
+You are at the West Market.
+
+9
+00:00:24,165 --> 00:00:25,875
+Home is four kilometres away.
+
+10
+00:00:26,105 --> 00:00:26,895
+Do you make it?
+
+11
+00:00:32,204 --> 00:00:34,894
+This is Chang’an, the
+capital of Tang China.
+
+12
+00:00:35,464 --> 00:00:39,654
+It is nearly ten kilometres wide,
+and almost nine from top to bottom.
+
+13
+00:00:40,064 --> 00:00:42,634
+Around a million people
+live inside these walls.
+
+14
+00:00:43,194 --> 00:00:46,354
+A poet named Bai Juyi, who
+moved here in his twenties,
+
+15
+00:00:46,374 --> 00:00:49,744
+climbed a tower one morning,
+looked down, and wrote this.
+
+16
+00:00:50,125 --> 00:00:53,755
+<i>A hundred, a thousand
+households, like a game of Go.</i>
+
+17
+00:00:54,185 --> 00:00:57,795
+<i>Twelve avenues, like the
+rows of a vegetable patch.</i>
+
+18
+00:00:58,616 --> 00:01:00,086
+He was not exaggerating.
+
+19
+00:01:00,376 --> 00:01:04,046
+The city is a grid. And every square
+on the board is called a ward.
+
+20
+00:01:04,416 --> 00:01:06,246
+There are about a hundred and ten of them.
+
+21
+00:01:06,646 --> 00:01:09,516
+Now look closer. Every
+ward has its own wall.
+
+22
+00:01:09,686 --> 00:01:12,506
+All the way around. The
+only way in, or out,
+
+23
+00:01:12,526 --> 00:01:13,496
+is through a gate.
+
+24
+00:01:14,149 --> 00:01:16,889
+Divide a million people
+by a hundred and ten,
+
+25
+00:01:16,909 --> 00:01:19,119
+and you get about nine thousand per ward.
+
+26
+00:01:19,529 --> 00:01:21,899
+So you don't really live
+in a city of a million.
+
+27
+00:01:22,309 --> 00:01:25,149
+You live in a walled
+town of nine thousand,
+
+28
+00:01:25,169 --> 00:01:26,839
+parked next to a hundred others.
+
+29
+00:01:27,375 --> 00:01:29,735
+And every night, all of
+those towns lock their gates.
+
+30
+00:01:29,755 --> 00:01:31,385
+At the same moment.
+
+31
+00:01:32,208 --> 00:01:33,338
+Which should bother you.
+
+32
+00:01:33,688 --> 00:01:35,218
+Because nobody here owns a clock.
+
+33
+00:01:35,708 --> 00:01:38,148
+So how do you tell a million
+people what time it is,
+
+34
+00:01:38,168 --> 00:01:39,058
+all at once?
+
+35
+00:01:39,791 --> 00:01:42,801
+The obvious answer is to
+make one really loud noise.
+
+36
+00:01:43,291 --> 00:01:45,461
+Put a giant drum at
+the palace, and hit it.
+
+37
+00:01:45,951 --> 00:01:49,441
+But the far corner of the city is
+more than eight kilometres away.
+
+38
+00:01:49,951 --> 00:01:52,381
+Sound takes twenty five
+seconds to get there.
+
+39
+00:01:52,551 --> 00:01:54,061
+And that's not the worst part.
+
+40
+00:01:54,484 --> 00:01:58,054
+Every time the distance doubles,
+sound loses six decibels.
+
+41
+00:01:58,444 --> 00:02:00,964
+Start with a drum as
+loud as a rock concert,
+
+42
+00:02:00,984 --> 00:02:03,574
+a hundred and twenty decibels up close.
+
+43
+00:02:04,104 --> 00:02:06,804
+By the far corner, it
+has dropped to forty.
+
+44
+00:02:06,824 --> 00:02:08,414
+That is the hum of a refrigerator.
+
+45
+00:02:09,239 --> 00:02:10,949
+You can't fix that with a bigger drum.
+
+46
+00:02:11,399 --> 00:02:14,289
+To reach twice as far, you
+need four times the power.
+
+47
+00:02:14,935 --> 00:02:16,325
+So they did something smarter.
+
+48
+00:02:16,795 --> 00:02:18,765
+It's in one line of the official history.
+
+49
+00:02:19,180 --> 00:02:21,610
+<i>The drum sounds from
+within the palace.</i>
+
+50
+00:02:22,140 --> 00:02:24,470
+<i>The drums of the
+streets take it up.</i>
+
+51
+00:02:25,148 --> 00:02:28,458
+They built a relay. One drummer
+hears the palace, and starts.
+
+52
+00:02:29,048 --> 00:02:30,718
+The next one hears him, and starts.
+
+53
+00:02:31,208 --> 00:02:32,838
+No one has to hear the whole city.
+
+54
+00:02:33,068 --> 00:02:34,976
+You only have to hear your neighbour.
+
+55
+00:02:35,126 --> 00:02:38,546
+Give each drummer half a second
+to react, and the signal still
+
+56
+00:02:38,566 --> 00:02:41,236
+reaches the far corner
+in under thirty seconds.
+
+57
+00:02:41,886 --> 00:02:44,536
+A galloping horse would
+need about thirteen minutes.
+
+58
+00:02:45,086 --> 00:02:47,836
+In the year eight hundred,
+this is a broadcast network.
+
+59
+00:02:48,226 --> 00:02:50,036
+It carries exactly one message.
+
+60
+00:02:51,189 --> 00:02:52,739
+But then, why eight hundred beats?
+
+61
+00:02:53,309 --> 00:02:55,059
+If you want to say, the gates are closing,
+
+62
+00:02:55,429 --> 00:02:56,339
+one beat is enough.
+
+63
+00:02:56,977 --> 00:02:58,437
+Because one beat tells you the time.
+
+64
+00:02:58,457 --> 00:03:00,927
+Eight hundred beats give you a head start.
+
+65
+00:03:01,608 --> 00:03:04,298
+Which brings us back to you,
+standing at the West Market,
+
+66
+00:03:04,568 --> 00:03:05,878
+four kilometres from home.
+
+67
+00:03:06,328 --> 00:03:08,898
+Nobody wrote down how
+fast the drummers played.
+
+68
+00:03:09,328 --> 00:03:12,058
+So let's guess. One beat every second.
+
+69
+00:03:12,451 --> 00:03:15,181
+Eight hundred seconds is a
+little over thirteen minutes.
+
+70
+00:03:15,791 --> 00:03:18,731
+Walk briskly, and you cover
+twelve hundred metres.
+
+71
+00:03:18,751 --> 00:03:19,801
+You're not even close.
+
+72
+00:03:20,378 --> 00:03:22,148
+Make the drummer twice as slow.
+
+73
+00:03:22,678 --> 00:03:25,378
+You still only get two
+point four kilometres.
+
+74
+00:03:25,398 --> 00:03:28,848
+To get you home, he would have to wait
+more than three seconds between beats.
+
+75
+00:03:29,530 --> 00:03:31,120
+So no. You don't make it.
+
+76
+00:03:31,450 --> 00:03:32,720
+Unless you were already walking.
+
+77
+00:03:33,210 --> 00:03:35,060
+The drum isn't telling you to go home.
+
+78
+00:03:35,370 --> 00:03:37,120
+It's telling you that
+you should have left.
+
+79
+00:03:38,273 --> 00:03:40,313
+And before dawn, it all runs in reverse.
+
+80
+00:03:40,333 --> 00:03:42,943
+Three thousand beats this time.
+
+81
+00:03:43,273 --> 00:03:46,923
+The rule for when to stop is my
+favourite detail in the whole system.
+
+82
+00:03:47,344 --> 00:03:50,334
+<i>Until it is light enough
+to tell colours apart.</i>
+
+83
+00:03:51,322 --> 00:03:53,222
+There's a story, written
+in seven eighty one,
+
+84
+00:03:53,242 --> 00:03:56,832
+about a man sneaking home from
+a night he shouldn't have had.
+
+85
+00:03:57,162 --> 00:03:59,192
+He reaches the ward gate too early.
+
+86
+00:03:59,602 --> 00:04:00,352
+It's still barred.
+
+87
+00:04:00,905 --> 00:04:04,275
+But next to the gate there's a
+foreigner's shop that sells flat cakes.
+
+88
+00:04:04,925 --> 00:04:06,315
+The lamp is already lit.
+
+89
+00:04:06,605 --> 00:04:08,055
+He's just getting the oven going.
+
+90
+00:04:08,625 --> 00:04:11,065
+So the man sits down under
+the awning, and they chat,
+
+91
+00:04:11,085 --> 00:04:12,715
+and he waits for the drum.
+
+92
+00:04:13,424 --> 00:04:15,254
+The story is about a fox spirit.
+
+93
+00:04:15,784 --> 00:04:18,134
+But the shop, the oven,
+the wait at the gate?
+
+94
+00:04:18,424 --> 00:04:20,854
+Those only work if every
+reader has been there.
+
+95
+00:04:21,778 --> 00:04:23,908
+Now, so far, this sounds like a prison.
+
+96
+00:04:24,398 --> 00:04:26,288
+A million people under house arrest.
+
+97
+00:04:26,698 --> 00:04:28,308
+But that's not what the law says.
+
+98
+00:04:28,478 --> 00:04:30,028
+You have to read the fine print.
+
+99
+00:04:30,523 --> 00:04:35,153
+<i>Those walking inside their own ward
+are not bound by this statute.</i>
+
+100
+00:04:36,101 --> 00:04:38,411
+The curfew never locked
+people in their homes.
+
+101
+00:04:38,861 --> 00:04:40,531
+It locked the streets between them.
+
+102
+00:04:40,986 --> 00:04:42,996
+Inside your ward, the night is yours.
+
+103
+00:04:43,546 --> 00:04:46,396
+You can visit a friend. You
+can buy something to eat.
+
+104
+00:04:46,826 --> 00:04:49,736
+And if someone is ill, or
+dying, or getting married,
+
+105
+00:04:49,846 --> 00:04:51,236
+the ward will write you a pass.
+
+106
+00:04:51,830 --> 00:04:55,270
+So every evening, the largest
+city on Earth takes itself apart,
+
+107
+00:04:55,290 --> 00:04:57,460
+into a hundred and ten villages.
+
+108
+00:04:57,990 --> 00:05:00,580
+And every morning, the
+drums put it back together.
+
+109
+00:05:01,700 --> 00:05:03,270
+Except for three nights a year.
+
+110
+00:05:03,925 --> 00:05:07,055
+At the first full moon of the new
+year, for the Lantern Festival,
+
+111
+00:05:07,525 --> 00:05:09,335
+the government did
+something extraordinary.
+
+112
+00:05:10,125 --> 00:05:11,355
+It left the gates open.
+
+113
+00:05:11,903 --> 00:05:15,453
+<i>Trees of fire, flowers of
+silver, all run together.</i>
+
+114
+00:05:16,063 --> 00:05:18,733
+<i>The iron locks are open
+on the bridge of stars.</i>
+
+115
+00:05:19,538 --> 00:05:22,048
+<i>Tonight the guards do
+not forbid the dark.</i>
+
+116
+00:05:22,458 --> 00:05:24,408
+<i>Water clock, don't hurry us.</i>
+
+117
+00:05:25,790 --> 00:05:28,570
+For three nights, you could walk
+from one end of the city to the
+
+118
+00:05:28,590 --> 00:05:31,720
+other, in the dark, just
+because you wanted to.
+
+119
+00:05:32,342 --> 00:05:35,152
+It didn't last forever.
+Over the next few centuries,
+
+120
+00:05:35,222 --> 00:05:36,952
+people cut doors through the walls.
+
+121
+00:05:37,182 --> 00:05:39,052
+Shops spilled into the streets.
+
+122
+00:05:39,322 --> 00:05:41,672
+And one by one, the drums went quiet.
+
+123
+00:05:42,345 --> 00:05:43,975
+But think about what they had managed.
+
+124
+00:05:44,445 --> 00:05:47,615
+We take it for granted that
+everyone knows what time it is.
+
+125
+00:05:47,965 --> 00:05:50,755
+For most of history, that was
+something you had to build.
+
+126
+00:05:51,085 --> 00:05:54,095
+Out of a drum. And someone
+close enough to hear it.
+
+127
+00:05:54,205 --> 00:05:55,135
+And another drum.

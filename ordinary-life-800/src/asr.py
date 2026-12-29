@@ -1,0 +1,4 @@
+import sys,re,difflib,numpy as np,soundfile as sf; from faster_whisper import WhisperModel; from kit import TL,R
+n=sys.argv[1]; T=TL(f"f{n}"); a,b=float(sys.argv[2]),float(sys.argv[3]); x,sr=sf.read(f"{R}/audio/mix{n}.wav",start=int(a*48000),stop=int(b*48000)); x=x.mean(1); x=x[:len(x)//3*3].reshape(-1,3).mean(1).astype('f4')
+m=WhisperModel("base.en",device="cpu",compute_type="int8",cpu_threads=1); s,_=m.transcribe(x,beam_size=1); h=" ".join(q.text for q in s); N=lambda t:re.sub(r"[^a-z ]","",re.sub(r"-"," ",t.lower())).split()
+ref=" ".join(q[0] for z in T.L for q in z.get("words",[]) if a<=q[1]<b); r,g=N(ref),N(h); o=difflib.SequenceMatcher(None,r,g,autojunk=False); print(n,a,"match",round(sum(k.size for k in o.get_matching_blocks())/len(r),3),[(" ".join(r[i:j])," ".join(g[k:l])) for t,i,j,k,l in o.get_opcodes() if t!="equal"][:14])

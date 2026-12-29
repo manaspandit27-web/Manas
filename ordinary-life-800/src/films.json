@@ -1,0 +1,71 @@
+[
+ {
+  "id": "f1",
+  "t": "The city that locked its streets",
+  "lead": "Every evening, a million people in Chang’an had 800 drumbeats to get home. This film works out how one drum could tell a whole city the time, and what people did once the gates were shut.",
+  "facts": [
+   [
+    "800",
+    "drumbeats at dusk, then every ward gate closed. The New History of the Tang gives the number."
+   ],
+   [
+    "20 strokes",
+    "for being out on the avenues after the gates shut. Inside your own ward, the law did not apply."
+   ],
+   [
+    "25 s",
+    "for sound to cross the city from the palace. A lone drum would be about 40 decibels by then, too faint to hear, so other drums passed the beat on."
+   ],
+   [
+    "1.2 km",
+    "is as far as you can walk in 800 beats at one beat a second. The walk home in the film is 4 km."
+   ]
+  ]
+ },
+ {
+  "id": "f2",
+  "t": "The man who prayed for cold",
+  "lead": "An old man shivers beside a cart full of fuel and hopes the winter gets worse. A poem from about 809 explains why, and the physics and prices back it up.",
+  "facts": [
+   [
+    "660 kg",
+    "of charcoal on one cart, from the poem’s “more than a thousand jin”. That took over three tonnes of wood."
+   ],
+   [
+    "2×",
+    "the heat per kilo of charcoal compared with dry firewood, which is why it was worth losing 60% of the energy to make it."
+   ],
+   [
+    "2,000",
+    "carts a day to keep a million people cooking, at a low guess of half a tonne of wood each per year."
+   ],
+   [
+    "15×",
+    "the area of the city, in forest, to grow that much wood year after year. Assumes four tonnes per hectare."
+   ]
+  ]
+ },
+ {
+  "id": "f3",
+  "t": "Almost nobody died at thirty",
+  "lead": "Life expectancy was somewhere around 30, and yet thirty was one of the safest ages to be. A hundred oil lamps show how both can be true.",
+  "facts": [
+   [
+    "34 in 100",
+    "children gone before age five, in the borrowed Swedish data. Worldwide today it is about 1 in 27."
+   ],
+   [
+    "½",
+    "of one person in a hundred died at exactly thirty."
+   ],
+   [
+    "5%",
+    "chance that all six children in one family reached fifteen."
+   ],
+   [
+    "About 70",
+    "was the most common age for adults to die."
+   ]
+  ]
+ }
+]
