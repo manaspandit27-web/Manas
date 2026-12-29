@@ -100,12 +100,12 @@ def make(E):
         cv.scrim("l",.7,.4); z=ss(w1,w1+.3,t); cv.text(f"{k*d/343:0.0f}",430,600,240,XB,CREAM,z,"r",track=-6); cv.text("seconds",455,600,44,SER,CREAM,z); cv.text("at 343 metres per second",104,660,28,SER,CREAM,z*.8); return im
     def s_b4(t,u):
         im=tmap(t,13200,0,150,expo=.5); cv=Cv(im); cv.dim(.45); s=T.t0("b4"); x0,x1,y0,y1=260,1660,860,230; a=ss(s,s+.5,t); X=lambda m:x0+(x1-x0)*math.log2(m)/13.2; Yy=lambda d:y0-(y0-y1)*d/130
-        cv.line([(x0,y0),(x1+40,y0)],CREAM,a*.6,2); cv.text("LOUDNESS OF ONE DRUM",x0,y1-50,28,BOLD,AMBER,a,track=5); cv.text("each step: twice as far away, 6 decibels quieter",x0,y1-12,28,SER,CREAM,a*.8)
+        cv.line([(x0,y0),(x1+40,y0)],CREAM,a*.6,2); cv.text("LOUDNESS OF ONE DRUM",x0-34,y1-104,28,BOLD,AMBER,a,track=5); cv.text("each step: twice as far away, 6 decibels quieter",x0-34,y1-66,28,SER,CREAM,a*.8)
         n=14; w0=T.w("b4","start"); wm=T.w("b4","forty")
         for i in range(n):
             m=2**i if i<13 else 8600; k=ss(w0+(wm-w0)*i/(n-1)-.2,w0+(wm-w0)*i/(n-1)+.25,t); d=120-20*math.log10(m); xx=X(m); hh=(y0-Yy(d))*k; last=i==n-1; cv.rect(xx-34,y0-hh,68,hh,AMBER if i==0 else (BLUE if last else CREAM),.95 if i==0 or last else .28,r=3)
             if i in (0,4,7,10,13): cv.text(f"{m:,} m" if m<1000 else f"{m/1000:.1f} km",xx,y0+40,25,SANS,CREAM,k*.85,"c")
-        v=ss(T.w("b4","concert")-.2,T.w("b4","concert")+.3,t); cv.text("120 dB",x0+60,Yy(120)+42,46,BOLD,AMBER,v); cv.text("a rock concert",x0+60,Yy(120)+78,28,SER,CREAM,v*.85); v=ss(wm-.2,wm+.3,t); cv.text("40 dB",x1+34,Yy(41)-58,46,BOLD,BLUE,v,"r"); cv.text("a refrigerator",x1+34,Yy(41)-22,28,SER,CREAM,v*.85,"r"); return im
+        v=ss(T.w("b4","concert")-.2,T.w("b4","concert")+.3,t); cv.text("120 dB",x0-34,Yy(120)-20,46,BOLD,AMBER,v); cv.text("a rock concert",x0+138,Yy(120)-20,28,SER,CREAM,v*.85); v=ss(wm-.2,wm+.3,t); cv.text("40 dB",x1+34,Yy(41)-112,46,BOLD,BLUE,v,"r"); cv.text("a refrigerator",x1+34,Yy(41)-76,28,SER,CREAM,v*.85,"r"); return im
     def s_b5(t,u):
         im=tmap(t,13200,0,150,expo=.5); cv=Cv(im); cv.dim(.45); s=T.t0("b5"); a=ss(s+.2,s+.8,t); b=ss(T.w("b5","twice"),T.w("b5","twice")+.7,t); f=ss(T.w("b5","four"),T.w("b5","four")+.3,t)
         cv.circ(620,560,130*a,AMBER,a,stroke=5); cv.circ(620,560,130*a,AMBER,a*.14); cv.circ(1230,560,130+130*b,AMBER,b,stroke=5); cv.circ(1230,560,130+130*b,AMBER,b*.14)
@@ -114,7 +114,7 @@ def make(E):
                 aa=a if q==0 else f; ox=(i%2-.5)*66 if n==4 else 0; oy=(i//2-.5)*66 if n==4 else 0; cv.circ(x+ox,560+oy,24,CREAM,aa); cv.circ(x+ox,560+oy,24,"#6b1f12",aa,stroke=6)
         cv.text("1 drum",620,880,38,BOLD,CREAM,a,"c"); cv.text("4 drums, for twice the reach",1230,880,38,BOLD,CREAM,f,"c"); return im
     def s_b6(t,u):
-        im=drum(t,u,eye=(-2.2,3.0,5.0),at_=(1.2,2.45,.6),expo=.7); cv=Cv(im); cv.scrim("r",.88,.72); q=lambda i:ss(T.t0("b7")-.3+i*.17,T.t0("b7")+.2+i*.17,t); o=1-ss(T.e("b7")-.3,T.e("b7"),t); cv.vtext("鼓自內發",1700,170,84,lambda i:q(i)*o); cv.vtext("諸街鼓承振",1580,170,84,lambda i:q(i+6)*o,col=AMBER); T.quote(cv,"b7",t,960,430,58,520); cv.tag("New History of the Tang, chapter 49",ss(T.t0("b7"),T.t0("b7")+.6,t)*o,x=964,y=800); return im
+        im=drum(t,u,eye=(-2.2,3.0,5.0),at_=(1.2,2.45,.6),expo=.7); cv=Cv(im); cv.scrim("r",.88,.72); q=lambda i:ss(T.t0("b7")-.3+i*.17,T.t0("b7")+.2+i*.17,t); o=1-ss(T.e("b7")-.3,T.e("b7"),t); cv.vtext("鼓自內發",1790,170,84,lambda i:q(i)*o); cv.vtext("諸街鼓承振",1670,170,84,lambda i:q(i+6)*o,col=AMBER); T.quote(cv,"b7",t,1150,430,58,470); cv.tag("New History of the Tang, chapter 49",ss(T.t0("b7"),T.t0("b7")+.6,t)*o,x=1154,y=800); return im
     DT=c.dt; DR=c.drums
     def relay(cv,wt,a=1.,r=9,off=None):
         for i,(d,tt) in enumerate(zip(DR,DT)):
@@ -154,11 +154,11 @@ def make(E):
     # --- dawn
     def s_e1(t,u):
         im=cty(t,lerp((-2500,240,2300),(-1900,330,2100),u),(300,60,-700),mixd(NIGHT,DAWN,ease(u)),fov=46,shR=2600,shC=(-900,0,900)); cv=Cv(im); cv.scrim("l",.6,.55); w=T.w("e1","three"); n=int(3000*clamp((t-w)/2.6)); a=ss(w-.1,w+.2,t)*(1-ss(T.t1("e1")-.6,T.t1("e1"),t))
-        cv.text(f"{n:,}",140,300,190,XB,CREAM,a,track=-5); cv.text("BEATS AT DAWN",146,350,30,BOLD,AMBER,a,track=6)
-        for i in range(0,n,1): cv.circ(150+(i%100)*8.2,400+(i//100)*8.2,2.6,AMBER,a*.9)
+        cv.text(f"{n:,}",140,300,190,XB,CREAM,a,track=-5); cv.text("BEATS AT DAWN",146,376,30,BOLD,AMBER,a,track=6)
+        for i in range(0,n,1): cv.circ(150+(i%100)*8.2,424+(i//100)*8.2,2.6,AMBER,a*.9)
         return im
     def s_e2(t,u):
-        k=ease((t-T.t0("e2"))/(T.t1("e2")-T.t0("e2")+.3)); P=mixd(NIGHT,{**DAY,'sunD':(.7,.2,.5),'sunC':(1.7,1.2,.85)},.25+.65*k); im=street(t,(-9+2*u,2.6,19),(2.2,2.9,0),1.,P,[(lady,(-1.8,0,6.5),{}),(wom2,(.2,0,7.4),{}),(foreign,(4.2,0,6.8),{})],sat=k*1.15,shKey=None); cv=Cv(im); cv.scrim("r",.75,.5); q=lambda i:ss(T.t0("e2")+.2+i*.3,T.t0("e2")+.7+i*.3,t); cv.vtext("辨色而止",1690,180,104,q); T.quote(cv,"e2",t,1180,470,54,420); cv.tag("New History of the Tang, ch. 49",q(2),x=1184,y=760); return im
+        k=ease((t-T.t0("e2"))/(T.t1("e2")-T.t0("e2")+.3)); P=mixd(NIGHT,{**DAY,'sunD':(.7,.2,.5),'sunC':(1.7,1.2,.85)},.25+.65*k); im=street(t,(-9+2*u,2.6,19),(2.2,2.9,0),1.,P,[(lady,(-1.8,0,6.5),{}),(wom2,(.2,0,7.4),{}),(foreign,(8.6,0,6.0),{})],sat=k*1.15,shKey=None); cv=Cv(im); cv.scrim("r",.75,.5); q=lambda i:ss(T.t0("e2")+.2+i*.3,T.t0("e2")+.7+i*.3,t); cv.vtext("辨色而止",1690,180,104,q); T.quote(cv,"e2",t,1180,470,54,420); cv.tag("New History of the Tang, ch. 49",q(2),x=1184,y=760); return im
     PD={**NIGHT,'fogK':.0035,'skyC':(.065,.09,.155),'sunC':(.14,.18,.30),'fogC':(.035,.05,.09),'winFrac':.12,'PL':[((15.3,2.1,4.9,5.5),(3.2,1.7,.6)),((20.6,2.0,3.2,5.),(3.6,1.2,.3))]}
     def fires(t): f=.9+.1*math.sin(t*11)+.05*math.sin(t*23); return np.array([(15.2,1.62,4.7,.15,6*f,4.4*f,2.2*f,1,2,.3),(15.2,1.75,4.7,1.2,.42*f,.20*f,.06,1,0,0),(20.6,1.75,3.,1.1,.75*f,.24*f,.05,1,0,0)]+[(20.6+.25*math.sin(i*2.1+t),1.7+((t*.35+i*.13)%1.3)*1.3,3.0,.16+.4*((t*.35+i*.13)%1.3),.20,.17,.16,.20*(1-((t*.35+i*.13)%1.3)/1.3),3,i*.17) for i in range(9)],'f4')
     def s_e3(t,u): z=16-7.6*ease(u*1.05); return street(t,(-8.5+2*u,1.7,17-1.5*u),(2.5,2.4,2),0.,PD,[(man,(9.-7.6*ease(u*1.05),0,9.5-3*u),dict(keyC=(.42,.42,.55),ambC=(.06,.075,.12),keyD=(.8,.2,.3)))],sprites=fires(t),fov=42)

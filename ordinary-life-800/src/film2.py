@@ -75,7 +75,7 @@ def make(E):
         for i in range(26):
             p=(t*.16+i/26)%1; r=np.random.default_rng(i); 
             if k>.98: cv.circ(X1+20+p*420,300-p*170+r.uniform(-90,90),16+60*p,"#a39a92",.16*(1-p),blur=14)
-        cv.rect(1400,720,150,175,"#1b1918",c,r=14); cv.rect(1412,732,60,60,"#2c2927",c,r=8); cv.text("1 kg of charcoal",1580,800,42,BOLD,CREAM,c); cv.text("30 MJ, 40% of the energy",1580-0,845,28,SER,CREAM,c*.85)
+        cv.rect(1400,720,150,175,"#1b1918",c,r=14); cv.rect(1412,732,60,60,"#2c2927",c,r=8); cv.text("1 kg of charcoal",1574,800,38,BOLD,CREAM,c); cv.text("30 MJ, 40% of the energy",1574,843,25,SER,CREAM,c*.85)
         cv.text("60%",1400,390,120,XB,CREAM,s); cv.text("up in smoke",1408,440,40,SERI,CREAM,s); return im
     # ---------------- road
     def roadcart(t,z,ms=True):
@@ -84,7 +84,7 @@ def make(E):
     HL={**SNOWY,'fogK':.0009,'snow':.30,'fogC':(.36,.40,.48),'skyC':(.17,.22,.31),'sunC':(1.35,.98,.68),'sunD':(-.7,.27,.4),'fogS':(.75,.55,.42),'skyT':(.18,.25,.38)}
     def s_b1(t,u):
         h=hills(); z=-60+t*0+(t-b("b1"))*1.2; x,y,ry=roadcart(t,z); e=(x-8+3*u,h.h(x-8,z+19)+2.6+2.4*u,z+19); im=E.render(cart().at(x,y,z,ry,(t-b("b1"))*1.2)+h.ms(),e,(x+3,y+5.5,z-22),fov=42,near=.3,far=6000,figs=[(old(),(x+1.7,y,z-.4),CUTK)],shR=46,shC=(x,y,z),T=t,**HL); cv=Cv(im); cv.scrim("b",.75,.36)
-        a=ss(w("b1","twenty"),w("b1","twenty")+.5,t); q=ss(w("b1","three"),w("b1","three")+.4,t); y0=930; cv.line([(180,y0),(1740,y0)],CREAM,a*.8,5,frac=ease((t-w("b1","twenty"))/1.4)); cv.circ(180,y0,11,GREEN,a); cv.circ(1740,y0,11,AMBER,a); cv.text("Southern mountains",180,y0-34,32,BOLD,CREAM,a); cv.text("Chang’an",1740,y0-34,32,BOLD,CREAM,a,"r"); cv.text("25 km",960,y0+56,46,BOLD,CREAM,a,"c")
+        a=ss(w("b1","twenty"),w("b1","twenty")+.5,t); q=ss(w("b1","three"),w("b1","three")+.4,t); y0=930; cv.line([(180,y0),(1740,y0)],CREAM,a*.8,5,frac=ease((t-w("b1","twenty"))/1.4)); cv.circ(180,y0,11,GREEN,a); cv.circ(1740,y0,11,AMBER,a); cv.text("Southern mountains",180,y0-34,32,BOLD,CREAM,a); cv.text("Chang’an",1740,y0-34,32,BOLD,CREAM,a,"r"); cv.text("25 km",1740,y0+60,46,BOLD,CREAM,a,"r")
         k=clamp((t-w("b1","three"))/5); px=180+1560*k; cv.circ(px,y0,17,CREAM,q); cv.circ(px,y0,10,AMBER,q); cv.text(f"{k*25/3:.0f} h",px,y0-30 if k<.99 else y0-80,36,XB,AMBER,q*(1 if k>.12 else k/.12),"c"); return im
     def s_b2(t,u):
         A=wcart().at(-2.7,0,-.4,.38,0); B=cart().at(2.9,0,-.4,.38,0); im=studio(t,(-.2+.3*u,2.1,9.6),(0,1.95,0),(),A+B,fov=36,P={**CST,'shR':8}); cv=Cv(im); q1=eout((t-w("b2","fifteen"))/.9); q2=eout((t-w("b2","thirty"))/.9)
@@ -94,7 +94,7 @@ def make(E):
     def s_b3(t,u):
         z=40+(t-b("b3"))*1.2; h=hills(); x,y,ry=roadcart(t,z); return E.render(cart().at(x,y,z,ry,(t-b("b3"))*1.2)+h.ms(),(x-6.5,y+1.7,z+7),(x+.6,y+1.25,z-1.5),fov=36,near=.2,far=6000,figs=[(old(),(x-1.8,y,z+.3),CUTK)],shR=24,shC=(x,y,z),T=t,foc=9.5,apt=9,maxc=8,**HL)
     def s_b4(t,u):
-        im=studio(t,lerp((-1.6,2.0,5.6),(.6,2.3,4.6),ease(u)),(.4,1.05,0),(),cart().at(0,0,0,.15,0),P=CST,fov=36); cv=Cv(im); cv.scrim("r",.7,.5); a=ss(w("b4","thousand")-.2,w("b4","thousand")+.3,t); c=ss(w("b4","six")-.1,w("b4","six")+.3,t); n=660*eout((t-w("b4","six"))/1.3)
+        im=studio(t,lerp((-.6,2.1,7.0),(1.6,2.3,6.2),ease(u)),(1.9,1.15,0),(),cart().at(0,0,0,.15,0),P=CST,fov=36); cv=Cv(im); cv.scrim("r",.7,.5); a=ss(w("b4","thousand")-.2,w("b4","thousand")+.3,t); c=ss(w("b4","six")-.1,w("b4","six")+.3,t); n=660*eout((t-w("b4","six"))/1.3)
         cv.text("千餘斤",1790,330,120,KAIB,AMBER,a,"r"); cv.text("“more than a thousand jin”",1790,390,36,SERI,CREAM,a,"r"); cv.text(f"{n:.0f} kg",1790,560,150,XB,CREAM,c,"r",track=-3); return im
     def s_b5(t,u):
         k=kiln(); P=k.pile(0,0,12,9); n=int(52*ease((t-b("b5")-.2)/3.0)); P=[p for p in k.pile(0,0,10,7)][:52]; k.log.set_inst(np.array(P[:max(n,1)],'f4')); im=studio(t,lerp((-3.4,1.7,7.4),(-2.6,1.6,6.8),u),(.9,1.15,0),[(old(),(-2.0,0,.7),dict(rimC=(.5,.42,.36)))],[k.log],P=CST,fov=38); cv=Cv(im); cv.scrim("r",.75,.55)
@@ -190,7 +190,7 @@ def make(E):
             return q
         B=lazy("bolt",mkb); M=lazy("boltm",lambda:B.mesh(E)); per=len(B.v)//10; n=min(10,int(k/.13)+1); V=np.hstack([np.array(B.v),np.array(B.n),np.array(B.c)]).astype('f4'); V[n*per:,1]-=50
         if n<=10: f=clamp((k-(n-1)*.13)/.13); V[(n-1)*per:n*per,1]+=.6*(1-f)**2
-        M.vb.write(V.tobytes()); im=studio(t,(1.1,1.35,4.0-.3*u),(.45,.62,0),[(farmer(),(1.45,0,-.2),FK)],[M],P=DP,fov=34); cv=Cv(im); cv.text("10 bolts of silk",150,300,84,SERB,CREAM,ss(0,.4,k)); return im
+        M.vb.write(V.tobytes()); im=studio(t,(1.1,1.35,4.0-.3*u),(.45,.62,0),[(farmer(),(1.45,0,-.2),FK)],[M],P=DP,fov=34); cv=Cv(im); cv.text("10 bolts of silk",150,205,84,SERB,CREAM,ss(0,.4,k)); return im
     def s_f7(t,u): return s_e7x(t,u)
     def s_e7x(t,u):
         c=cm(); im=c.view(t,7300+900*u,600,-1500,expo=.95); cv=Cv(im)
@@ -203,7 +203,7 @@ def make(E):
         for i in range(n):
             r=cr[i]; p=(r[0]+t*.028*(.7+.6*r[1]))%1.; xg=(-1062+-34*0,0,1062)[int(r[2]*3)]; sx=xg+(r[3]-.5)*3400; z=8200-p*(8200+3800*r[1]); x=xg+(sx-xg)*clamp((z-4300)/3600)**1.2+(r[3]-.5)*90; X,Z=c.P(x,z); cv.circ(X,Z,3.6 if n>50 else 7,AMBER,.95*min(1,p*12,(1-p)*12))
         a=ss(w("g1","half")-.2,w("g1","half")+.3,t)*(1-ss(b("g2")-.4,b("g2"),t)); cv.text("½ tonne",120,440,110,XB,CREAM,a,track=-2); cv.text("of wood per person, per year",124,495,36,SER,CREAM,a)
-        a=ss(b("g2")+.4,b("g2")+.8,t); cv.text("500,000 tonnes",120,400,84,XB,CREAM,ss(w("g2","five")-.1,w("g2","five")+.3,t),track=-2); cv.text("a year",124,446,36,SER,CREAM,ss(w("g2","five")-.1,w("g2","five")+.3,t)); q=ss(w("g2","two")-.3,w("g2","two"),t); cv.text(f"{int(min(n,2075)/25)*25:,}",120,640,150,XB,AMBER,q,track=-3); cv.text("carts a day",124,700,44,SER,CREAM,q); return im
+        a=ss(b("g2")+.4,b("g2")+.8,t); cv.text("500,000 tonnes",120,400,60,XB,CREAM,ss(w("g2","five")-.1,w("g2","five")+.3,t),track=-2); cv.text("a year",124,446,36,SER,CREAM,ss(w("g2","five")-.1,w("g2","five")+.3,t)); q=ss(w("g2","two")-.3,w("g2","two"),t); cv.text(f"{int(min(n,2075)/25)*25:,}",120,640,150,XB,AMBER,q,track=-3); cv.text("carts a day",124,700,44,SER,CREAM,q); return im
     def forest():
         import cv2; r=np.random.default_rng(2); n=420; A=np.zeros((n,n,3),np.float32)+np.array([20,30,16],'f4')
         for _ in range(5200): x,y=r.integers(0,n,2); q=int(r.integers(3,7)); g=r.uniform(.55,1.25); [(cv2.circle(A,(int(x+dx*n),int(y+dy*n)),q,(40*g,62*g,30*g),-1,cv2.LINE_AA),cv2.circle(A,(int(x+dx*n-q*.3),int(y+dy*n-q*.3)),max(1,q//2),(66*g,92*g,46*g),-1,cv2.LINE_AA)) for dx in (-1,0,1) for dy in (-1,0,1) if -9<x+dx*n<n+9 and -9<y+dy*n<n+9]
