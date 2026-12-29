@@ -69,7 +69,7 @@ def make(E):
         for i,r in enumerate(allb):
             a=clamp(n-i)
             if a>0: (x0,y0),(x1,y1)=P2(r[0],r[2]),P2(r[1],r[3]); cv.rect(x0+1,y0+1,x1-x0-2,y1-y0-2,AMBER if r not in (Y.WM,Y.EM) else GREEN,.30+.6*math.exp(-(n-i)*.25),r=2); cv.rect(x0+1,y0+1,x1-x0-2,y1-y0-2,CREAM,.5*a,r=2,stroke=1.5)
-        cv.scrim("l",.6,.3); a=ss(w0,w0+.3,t); cv.text(f"{int(round(n))}",90,560,170,XB,CREAM,a,track=-4); cv.text("WALLED WARDS",94,606,27,BOLD,AMBER,a,track=4); cv.text("including two markets",94,642,25,SER,CREAM,a*.8); return im
+        cv.scrim("l",.6,.3); a=ss(w0,w0+.3,t); cv.text(f"{int(round(n))}",56,562,132,XB,CREAM,a,track=-4); cv.text("WALLED WARDS",60,606,26,BOLD,AMBER,a,track=4); cv.text("including two markets",60,642,25,SER,CREAM,a*.8); return im
     zw=min(ww,key=lambda w:abs(w[0]+1200)+abs(w[2]-900)); zc=((zw[0]+zw[1])/2,(zw[2]+zw[3])/2); hb=(zc[0],zc[1],(zw[1]-zw[0])/2+4,(zw[3]-zw[2])/2+4)
     def s_a5(t,u):
         e=ease(u*1.1); im=cty(t,lerp((zc[0]-300,4200,zc[1]+3600),(zc[0]-420,380,zc[1]+640),e),(zc[0],0,zc[1]+60),GOLD,fov=38,shR=1100,shC=(zc[0],0,zc[1]),shKey="z",hiOn=ss(.15,.45,u)*.85,hiBox=hb); cv=Cv(im); a=ss(T.w("a5","own"),T.w("a5","own")+.5,t); f=ease((t-T.w("a5","own"))/2.2)
