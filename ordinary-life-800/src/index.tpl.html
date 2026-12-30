@@ -56,7 +56,7 @@ function body(o){let i=0;const d=new DataView(o.buffer);while(i<o.length){const 
 async function part(f,k,me){const r=await fetch(`${f.id}.${k}.mp4`);if(!r.ok)throw Error("part "+k+" "+r.status);const o=new Uint8Array(await r.arrayBuffer());if(me!==run)throw 0;return k?body(o):o}
 const MS=window.ManagedMediaSource||window.MediaSource;
 async function play(){const f=F[cur],me=++run,live=()=>me===run;go.hidden=true;msg.textContent="Loading";
- v.textContent="";const tr=document.createElement("track");Object.assign(tr,{kind:"captions",label:"English",srclang:"en",src:f.id+".vtt"});v.append(tr);
+ v.textContent="";const tr=document.createElement("track");Object.assign(tr,{kind:"captions",label:"English",srclang:"en"});v.append(tr);fetch(f.id+".vtt").then(r=>r.text()).then(s=>{if(live())tr.src=URL.createObjectURL(new Blob([s],{type:"text/vtt"}))}).catch(()=>{});
  try{
   if(MS&&MS.isTypeSupported(f.mime)){
    const ms=new MS;v.disableRemotePlayback=true;v.src=URL.createObjectURL(ms);v.play().catch(()=>{});
