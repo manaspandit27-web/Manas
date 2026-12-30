@@ -15,9 +15,9 @@ def boxes(b):
     while i<len(b):
         z=int.from_bytes(b[i:i+4],"big"); z=int.from_bytes(b[i+8:i+16],"big") if z==1 else (z or len(b)-i); yield b[i+4:i+8].decode("latin1"),i,z; i+=z
 if mode in("all","web"):
-    # web copy: ~3 Mbps fragmented mp4 cut into ~16 s stand-alone parts (init segment + whole fragments), so the page can stream and seek
-    import shutil; w=f"{R}/seg/web{n}.mp4"; src=out if os.path.exists(out) else sys.argv[4]; th=sys.argv[3] if len(sys.argv)>3 else 4; V=["-i",src,"-map","0:v","-vf","hqdn3d=1.5:1.5:4:4","-c:v","libx264","-preset","medium","-b:v","3000k","-maxrate","6000k","-bufsize","12M","-profile:v","high","-level","4.1","-g",96,"-keyint_min",96,"-sc_threshold",0,*COL,"-threads",th,"-passlogfile",w]
-    run(*V,"-pass",1,"-an","-f","null","-"); run(*V,"-pass",2,"-map","0:a","-af","adelay=2976S:all=1","-c:a","aac","-b:a","192k","-movflags","empty_moov+default_base_moof+frag_keyframe",w)
+    # web copy: ~1.9 Mbps (one artifact version may hold 256 MiB in all), fragmented mp4 cut into ~16 s stand-alone parts (init segment + whole fragments), so the page can stream and seek
+    import shutil; w=f"{R}/seg/web{n}.mp4"; src=out if os.path.exists(out) else sys.argv[4]; th=sys.argv[3] if len(sys.argv)>3 else 4; V=["-i",src,"-map","0:v","-vf","hqdn3d=1.5:1.5:4:4","-c:v","libx264","-preset","medium","-b:v","1750k","-maxrate","4500k","-bufsize","9M","-profile:v","high","-level","4.1","-g",96,"-keyint_min",96,"-sc_threshold",0,*COL,"-threads",th,"-passlogfile",w]
+    run(*V,"-pass",1,"-an","-f","null","-"); run(*V,"-pass",2,"-map","0:a","-af","adelay=2976S:all=1","-c:a","aac","-b:a","128k","-movflags","empty_moov+default_base_moof+frag_keyframe",w)
     b=open(w,"rb").read(); B=list(boxes(b)); init=b"".join(b[i:i+z] for t,i,z in B if t in("ftyp","moov")); fr=[]
     for t,i,z in B:
         if t=="moof": fr.append([i,i+z])
