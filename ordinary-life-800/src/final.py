@@ -9,7 +9,7 @@ lst=f"{R}/seg/film{n}.txt"; open(lst,"w").write("".join(f"file '{s}'\n" for s in
 COL="-color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv".split()
 def run(*a): sp.run(["ffmpeg","-y","-loglevel","error",*map(str,a)],check=True)
 if mode in("all","master"):
-    run("-f","concat","-safe","0","-i",lst,"-i",f"{R}/audio/mix{n}.wav","-i",f"{R}/out/f{n}.srt","-map","0:v","-map","1:a","-map","2:s","-c:v","libx264","-preset","slow","-crf",19,"-maxrate","14M","-bufsize","28M","-tune","film","-profile:v","high","-level","4.1","-g",48,*COL,"-c:a","aac","-b:a","256k","-c:s","mov_text","-metadata:s:s:0","language=eng","-metadata:s:a:0","language=eng","-metadata",f"title={TITLE}","-metadata","comment=An Ordinary Life: China, 800 AD","-movflags","+faststart","-threads",sys.argv[3] if len(sys.argv)>3 else 4,out)
+    run("-f","concat","-safe","0","-i",lst,"-i",f"{R}/audio/mix{n}.wav","-i",f"{R}/out/f{n}.srt","-map","0:v","-map","1:a","-map","2:s","-c:v","libx264","-preset","slow","-crf",20,"-maxrate","9M","-bufsize","18M","-tune","film","-profile:v","high","-level","4.1","-g",48,*COL,"-c:a","aac","-b:a","256k","-c:s","mov_text","-metadata:s:s:0","language=eng","-metadata:s:a:0","language=eng","-metadata",f"title={TITLE}","-metadata","comment=An Ordinary Life: China, 800 AD","-movflags","+faststart","-threads",sys.argv[3] if len(sys.argv)>3 else 4,out)
 def boxes(b):
     i=0
     while i<len(b):
@@ -17,7 +17,7 @@ def boxes(b):
 if mode in("all","web"):
     # web copy: ~3 Mbps fragmented mp4 cut into ~16 s stand-alone parts (init segment + whole fragments), so the page can stream and seek
     import shutil; w=f"{R}/seg/web{n}.mp4"; src=out if os.path.exists(out) else sys.argv[4]; th=sys.argv[3] if len(sys.argv)>3 else 4; V=["-i",src,"-map","0:v","-vf","hqdn3d=1.5:1.5:4:4","-c:v","libx264","-preset","medium","-b:v","3000k","-maxrate","6000k","-bufsize","12M","-profile:v","high","-level","4.1","-g",96,"-keyint_min",96,"-sc_threshold",0,*COL,"-threads",th,"-passlogfile",w]
-    run(*V,"-pass",1,"-an","-f","null","-"); run(*V,"-pass",2,"-map","0:a","-c:a","aac","-b:a","192k","-movflags","empty_moov+default_base_moof+frag_keyframe",w)
+    run(*V,"-pass",1,"-an","-f","null","-"); run(*V,"-pass",2,"-map","0:a","-af","adelay=2976S:all=1","-c:a","aac","-b:a","192k","-movflags","empty_moov+default_base_moof+frag_keyframe",w)
     b=open(w,"rb").read(); B=list(boxes(b)); init=b"".join(b[i:i+z] for t,i,z in B if t in("ftyp","moov")); fr=[]
     for t,i,z in B:
         if t=="moof": fr.append([i,i+z])
