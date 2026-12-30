@@ -60,6 +60,9 @@ def make(E):
             a=ss(w("a4",word,n)-.1,w("a4",word,n)+.3,t); cv.text(f"{i+1}",130,240+i*92,56,XB,AMBER,a); cv.text(lab,190,240+i*92,46,BOLD,CREAM,a)
         return im
     def s_a5(t,u):
+        tk=w("a5","kiln")
+        if t<tk+.25:  # what comes out: a heap of charcoal, before the energy chart
+            q=(t-b("a5"))/(tk+.25-b("a5")); im=studio(t,lerp((-.5,2.0,2.35),(-.1,1.95,2.1),q),(1.2,1.42,0),(),cart().at(0,0,0,0,0),P={**CST,'sunC':(1.9,1.5,1.15)},fov=32,apt=12,maxc=9,expo=1-ss(tk-.15,tk+.25,t)); cv=Cv(im); cv.scrim("l",.8,.62); z=ss(w("a5","charcoal")-.2,w("a5","charcoal")+.3,t)*(1-ss(tk-.3,tk+.1,t)); cv.text("炭",150,560,210,KAIB,AMBER,z); cv.text("charcoal",156,650,62,SERI,CREAM,z); return im
         im=studio(t,(0,1.6,6.5),(0,1,0),(),(),expo=.5); cv=Cv(im); cv.dim(.25); t0=b("a5"); a=ss(w("a5","five")-.3,w("a5","five")+.2,t); c=ss(w("a5","one")-.1,w("a5","one")+.6,t); s=ss(w("a5","sixty")-.2,w("a5","sixty")+1.4,t); k=ease((t-w("a5","one")+.2)/1.3)
         for i in range(5): # logs
             q=ss(w("a5","five")-.3+i*.12,w("a5","five")+.1+i*.12,t); y=360+i*92; cv.rect(180,y,330,70,"#7A4E2E",q,r=35); cv.circ(475,y+35,33,"#C79C6B",q); cv.circ(475,y+35,20,"#A87A4C",q,stroke=3); cv.circ(475,y+35,9,"#A87A4C",q,stroke=2)
@@ -108,7 +111,7 @@ def make(E):
     def s_d1(t,u):
         im=studio(t,lerp((-.2,2.05,2.3),(.2,1.95,2.0),u),(1.25,1.42,0),(),cart().at(0,0,0,0,0),P={**CST,'sunC':(1.7,1.35,1.05)},fov=32,apt=12,maxc=9); cv=Cv(im); cv.scrim("l",.8,.62); T.quote(cv,"d2",t,150,470,62,820); z=lambda i:ss(b("d2")+.2+i*.2,b("d2")+.7+i*.2,t)*(1-ss(b("d3")-.4,b("d3"),t)); [cv.text(ch,175+(i%7)*78,260+(i//7)*85,66,KAI,AMBER,z(i),"c") for i,ch in enumerate("賣炭得錢何所營身上衣裳口中食")]; return im
     def s_d3(t,u):
-        im=studio(t,(0,1.6,6.5),(0,1,0),(),(),expo=.45); cv=Cv(im); X0,X1,Y0,Y1=300,1500,850,230; t3=b("d3"); a=ss(t3,t3+.5,t); fr=ease((t-w("d3","bottom")+.2)/1.2); cv.line([(X0,Y0),(X1+40,Y0)],CREAM,a,4,frac=fr); 
+        im=studio(t,(0,1.6,6.5),(0,1,0),(),(),expo=.45); cv=Cv(im); X0,X1,Y0,Y1=300,1500,850,230; t3=b("d3"); a=ss(t3,t3+.5,t); fr=ease((t-w("d3","draw")+.1)/1.3); cv.text("the trap",960,560,110,SERI,CREAM,ss(w("d3","trap")-.35,w("d3","trap")+.1,t)*(1-ss(w("d3","draw")-.3,w("d3","draw")+.1,t)),"c"); cv.line([(X0,Y0),(X1+40,Y0)],CREAM,a,4,frac=fr); 
         g=ss(w("d3","temperature")-.1,w("d3","temperature")+.4,t); 
         for i,c in enumerate((10,5,0,-5,-10)): cv.text(f"{c}°C".replace("-","−"),X0+60+i*265,Y0+50,32,SANS,CREAM,g*.9,"c"); cv.rect(X0+58+i*265,Y0-6,4,12,CREAM,g*.8)
         cv.text("warm winter",X0,Y0+108,34,BOLD,"#E8B27A",g); cv.text("brutal winter",X1+40,Y0+108,34,BOLD,BLUE,g,"r")
