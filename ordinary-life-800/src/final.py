@@ -9,7 +9,7 @@ lst=f"{R}/seg/film{n}.txt"; open(lst,"w").write("".join(f"file '{s}'\n" for s in
 COL="-color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv".split()
 def run(*a): sp.run(["ffmpeg","-y","-loglevel","error",*map(str,a)],check=True)
 if mode in("all","master"):
-    run("-f","concat","-safe","0","-i",lst,"-i",f"{R}/audio/mix{n}.wav","-i",f"{R}/out/f{n}.srt","-map","0:v","-map","1:a","-map","2:s","-c:v","libx264","-preset","slow","-crf",20,"-maxrate","9M","-bufsize","18M","-tune","film","-profile:v","high","-level","4.1","-g",48,*COL,"-c:a","aac","-b:a","256k","-c:s","mov_text","-metadata:s:s:0","language=eng","-metadata:s:a:0","language=eng","-metadata",f"title={TITLE}","-metadata","comment=An Ordinary Life: China, 800 AD","-movflags","+faststart","-threads",sys.argv[3] if len(sys.argv)>3 else 4,out)
+    run("-f","concat","-safe","0","-i",lst,"-i",f"{R}/audio/mix{n}.wav","-i",f"{R}/out/f{n}.srt","-map","0:v","-map","1:a","-map","2:s","-c:v","libx264","-preset","slow","-crf",20,"-maxrate","9M","-bufsize","18M","-tune","film","-profile:v","high","-level","4.1","-g",48,*COL,"-af","aresample=192000,alimiter=limit=0.82:attack=2:release=60:level=false,aresample=48000","-c:a","aac","-b:a","256k","-c:s","mov_text","-metadata:s:s:0","language=eng","-metadata:s:a:0","language=eng","-metadata",f"title={TITLE}","-metadata","comment=An Ordinary Life: China, 800 AD","-movflags","+faststart","-threads",sys.argv[3] if len(sys.argv)>3 else 4,out)
 def boxes(b):
     i=0
     while i<len(b):
