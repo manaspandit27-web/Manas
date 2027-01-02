@@ -1,32 +1,52 @@
-// MBTA V3 API: the Green Line C branch, two stops, one direction each.
+// MBTA V3 API: a handful of stops, each watched for one route in one direction.
 // Pure logic plus the requests it makes; register.ts wires it to Claude Code.
 
-export const ROUTE = 'Green-C'
 export const API = 'https://api-v3.mbta.com'
 
+export type Vehicle = 'train' | 'bus'
+
 export type Watch = {
-  /** Short label for the status line. */
+  /** Short label for the status line and the alerts. */
   label: string
-  /** Parent station id (`place-...`). */
+  /** MBTA route id. */
+  route: string
+  vehicle: Vehicle
+  /** Parent station id (`place-...`) for a train, the stop's own id for a bus. */
   stop: string
   /** Matched against the route's direction_destinations to pick a direction. */
   towards: string
-  /** Used if the route lookup fails: 0 = westbound, 1 = eastbound on Green-C. */
+  /** Used if the route lookup fails: the route's direction_id towards `towards`. */
   fallbackDirection: 0 | 1
+  /** Shown in brackets after the label in /greenline. */
+  note: string
+  /** Where you board: only the one nearest you is shown. Watches at the same stop share it. */
+  place: string
 }
 
+// Both buses board at N Harvard St @ S Campus Dr, the stop nearest Harvard's
+// Science and Engineering Complex (SEC) on the side heading away from Harvard Square.
+const SEC = { vehicle: 'bus', stop: '2553', fallbackDirection: 1, note: 'N Harvard St @ S Campus Dr', place: 'SEC' } as const
+
 export const WATCHES: readonly Watch[] = [
-  { label: 'Wash Sq → Gov Ctr', stop: 'place-wascm', towards: 'Government Center', fallbackDirection: 1 },
-  { label: "St Mary's → Clev Cir", stop: 'place-smary', towards: 'Cleveland Circle', fallbackDirection: 0 },
+  { label: 'Wash Sq → Gov Ctr', route: 'Green-C', vehicle: 'train', stop: 'place-bcnwa', towards: 'Government Center', fallbackDirection: 1, note: 'Green Line C', place: 'Washington Square' },
+  { label: "St Mary's → Clev Cir", route: 'Green-C', vehicle: 'train', stop: 'place-smary', towards: 'Cleveland Circle', fallbackDirection: 0, note: 'Green Line C', place: "St. Mary's Street" },
+  { label: '66 SEC → Nubian', route: '66', towards: 'Nubian', ...SEC },
+  { label: '86 SEC → Reservoir', route: '86', towards: 'Reservoir', ...SEC },
 ]
 
+export const ICON: Record<Vehicle, string> = { train: '🚋', bus: '🚌' }
+const PLURAL: Record<Vehicle, string> = { train: 'trains', bus: 'buses' }
+const ROUTES = [...new Set(WATCHES.map(w => w.route))]
+
+export type Point = { latitude: number; longitude: number }
+
 export type Arrival = {
-  /** The MBTA's prediction id: one per train per stop, stable while it approaches. */
+  /** The MBTA's prediction id: one per vehicle per stop, stable while it approaches. */
   id: string
   minutes: number
-  /** Stops between the train and the watched stop; undefined when the train isn't on the line yet. */
+  /** Stops between the vehicle and the watched stop; undefined when it isn't on the line yet. */
   stopsAway?: number
-  /** Where the train is now, e.g. "at Coolidge Corner" or "→ Summit Avenue". */
+  /** Where the vehicle is now, e.g. "at Coolidge Corner" or "→ Summit Avenue". */
   where?: string
   /** The MBTA's own status text when it gives one ("Boarding", "Approaching"). */
   status?: string
@@ -47,34 +67,63 @@ type Doc = { data: Resource | Resource[]; included?: Resource[] }
 const rel = (r: Resource | undefined, name: string): string | undefined =>
   r?.relationships?.[name]?.data?.id ?? undefined
 
-/** Route layout: direction per watch, and each direction's stops in travel order. */
-export type Layout = { directions: number[]; order: Record<number, string[]>; names: Record<string, string> }
+/** Route layout: direction per watch, the stops of each route and direction in travel order, and where each stop is. */
+export type Layout = {
+  directions: number[]
+  order: Record<string, string[]>
+  names: Record<string, string>
+  at: Record<string, Point>
+}
+
+const line = (route: string, dir: number) => `${route}/${dir}`
 
 export async function loadLayout(fetch: Fetch): Promise<Layout> {
-  let destinations: string[] = []
-  try {
-    const route = (await fetch(`/routes/${ROUTE}`, {})) as Doc
-    destinations = ((route.data as Resource).attributes.direction_destinations as string[]) ?? []
-  } catch {
-    // fall back to the hardcoded directions below
+  const destinations: Record<string, string[]> = {}
+  for (const id of ROUTES) {
+    try {
+      const route = (await fetch(`/routes/${id}`, {})) as Doc
+      destinations[id] = ((route.data as Resource).attributes.direction_destinations as string[]) ?? []
+    } catch {
+      // fall back to the hardcoded directions below
+    }
   }
   const directions = WATCHES.map(w => {
-    const i = destinations.findIndex(d => d.toLowerCase().includes(w.towards.toLowerCase()))
+    const i = (destinations[w.route] ?? []).findIndex(d => d.toLowerCase().includes(w.towards.toLowerCase()))
     return i >= 0 ? i : w.fallbackDirection
   })
-  const order: Record<number, string[]> = {}
+  const order: Record<string, string[]> = {}
   const names: Record<string, string> = {}
-  for (const dir of new Set(directions)) {
-    const stops = (await fetch('/stops', { 'filter[route]': ROUTE, 'filter[direction_id]': String(dir) })) as Doc
-    order[dir] = (stops.data as Resource[]).map(s => {
+  const at: Record<string, Point> = {}
+  for (const [i, w] of WATCHES.entries()) {
+    const dir = directions[i]!
+    if (order[line(w.route, dir)]) continue
+    const stops = (await fetch('/stops', { 'filter[route]': w.route, 'filter[direction_id]': String(dir) })) as Doc
+    order[line(w.route, dir)] = (stops.data as Resource[]).map(s => {
       names[s.id] = String(s.attributes.name)
+      const { latitude, longitude } = s.attributes
+      if (typeof latitude === 'number' && typeof longitude === 'number') at[s.id] = { latitude, longitude }
       return s.id
     })
   }
-  return { directions, order, names }
+  return { directions, order, names, at }
 }
 
-/** Where each vehicle on the route is: its parent station and its status there. */
+/** The place of the watched stop nearest `here`; undefined when no watched stop's position is known. */
+export function placeNear(here: Point, layout: Layout): string | undefined {
+  let best: { place: string; distance: number } | undefined
+  for (const w of WATCHES) {
+    const stop = layout.at[w.stop]
+    if (!stop) continue
+    // flat-map distance, good enough across one city
+    const dy = stop.latitude - here.latitude
+    const dx = (stop.longitude - here.longitude) * Math.cos((here.latitude * Math.PI) / 180)
+    const distance = dx * dx + dy * dy
+    if (!best || distance < best.distance) best = { place: w.place, distance }
+  }
+  return best?.place
+}
+
+/** Where each vehicle on the watched routes is: its stop (the parent station, if it has one) and its status there. */
 export type Positions = Record<string, { station: string; status: string }>
 
 export function positionsOf(doc: Doc): Positions {
@@ -121,17 +170,21 @@ export function arrivalsOf(
   return out.sort((a, b) => a.minutes - b.minutes)
 }
 
-export async function loadBoards(fetch: Fetch, layout: Layout, now: number): Promise<Board[]> {
-  const positions = positionsOf((await fetch('/vehicles', { 'filter[route]': ROUTE, include: 'stop' })) as Doc)
+/** The boards of the watches at `place`, or of every watch when no place is given. */
+export async function loadBoards(fetch: Fetch, layout: Layout, now: number, place?: string): Promise<Board[]> {
+  const shown = WATCHES.map((watch, i) => ({ watch, dir: layout.directions[i] ?? watch.fallbackDirection })).filter(
+    ({ watch }) => place === undefined || watch.place === place,
+  )
+  const routes = ROUTES.filter(route => shown.some(({ watch }) => watch.route === route))
+  const positions = positionsOf((await fetch('/vehicles', { 'filter[route]': routes.join(','), include: 'stop' })) as Doc)
   return Promise.all(
-    WATCHES.map(async (watch, i) => {
-      const dir = layout.directions[i] ?? watch.fallbackDirection
+    shown.map(async ({ watch, dir }) => {
       const doc = (await fetch('/predictions', {
         'filter[stop]': watch.stop,
-        'filter[route]': ROUTE,
+        'filter[route]': watch.route,
         'filter[direction_id]': String(dir),
       })) as Doc
-      return { watch, arrivals: arrivalsOf(doc, watch, layout.order[dir] ?? [], positions, layout.names, now) }
+      return { watch, arrivals: arrivalsOf(doc, watch, layout.order[line(watch.route, dir)] ?? [], positions, layout.names, now) }
     }),
   )
 }
@@ -144,24 +197,33 @@ function away(a: Arrival): string {
   return ` (${a.stopsAway} stop${a.stopsAway === 1 ? '' : 's'})`
 }
 
-/** One line: the next two trains per stop, the first with how many stops out it is. */
-export function statusLine(boards: Board[]): string {
-  const parts = boards.map(({ watch, arrivals }) => {
-    if (arrivals.length === 0) return `${watch.label}: none`
-    const [first, second] = arrivals
-    return `${watch.label} ${mins(first!)}${away(first!)}${second ? `, ${mins(second)}` : ''}`
-  })
-  return `🚋 ${parts.join(' · ')}`
+/** The next two arrivals at one stop, the first with how many stops out it is. */
+function times(arrivals: Arrival[]): string {
+  const [first, second] = arrivals
+  return `${mins(first!)}${away(first!)}${second ? `, ${mins(second)}` : ''}`
 }
 
+/** One line: the next arrivals at each stop shown, cut to the first when there are many stops to fit. */
+export function statusLine(boards: Board[]): string {
+  return boards
+    .map(({ watch, arrivals }) => {
+      const label = `${ICON[watch.vehicle]} ${watch.label}`
+      if (arrivals.length === 0) return `${label}: none`
+      return `${label} ${boards.length > 2 ? mins(arrivals[0]!) : times(arrivals)}`
+    })
+    .join(' · ')
+}
+
+export type Alert = { vehicle: Vehicle; text: string }
+
 /**
- * Trains that have come within `withinMinutes` of their stop since the last
- * check: one message per train, never repeated. `alerted` is the memory of
- * which trains were announced; ids of trains no longer predicted are dropped.
+ * Trains and buses that have come within `withinMinutes` of their stop since
+ * the last check: one alert per vehicle, never repeated. `alerted` is the
+ * memory of which were announced; ids no longer predicted are dropped.
  */
-export function dueAlerts(boards: Board[], withinMinutes: number, alerted: Set<string>): string[] {
+export function dueAlerts(boards: Board[], withinMinutes: number, alerted: Set<string>): Alert[] {
   const live = new Set<string>()
-  const out: string[] = []
+  const out: Alert[] = []
   for (const { watch, arrivals } of boards) {
     for (const a of arrivals) {
       live.add(a.id)
@@ -169,19 +231,19 @@ export function dueAlerts(boards: Board[], withinMinutes: number, alerted: Set<s
       alerted.add(a.id)
       const when = a.minutes === 0 ? 'now' : `in ${a.minutes} min`
       const where = a.stopsAway === undefined ? '' : ` (${a.stopsAway} stop${a.stopsAway === 1 ? '' : 's'} away)`
-      out.push(`${watch.label}: train ${when}${where}`)
+      out.push({ vehicle: watch.vehicle, text: `${watch.label}: ${watch.vehicle} ${when}${where}` })
     }
   }
   for (const id of alerted) if (!live.has(id)) alerted.delete(id)
   return out
 }
 
-/** The /greenline answer: the next three trains per stop, with where each is. */
+/** The /greenline answer: the next three arrivals per stop, with where each is. */
 export function detail(boards: Board[]): string {
   return boards
     .map(({ watch, arrivals }) => {
-      const head = `${watch.label} (Green Line C)`
-      if (arrivals.length === 0) return `${head}\n  no trains predicted`
+      const head = `${watch.label} (${watch.note})`
+      if (arrivals.length === 0) return `${head}\n  no ${PLURAL[watch.vehicle]} predicted`
       const rows = arrivals.slice(0, 3).map(a => {
         const bits = [a.minutes === 0 ? 'now' : `${a.minutes} min`]
         if (a.stopsAway !== undefined) bits.push(`${a.stopsAway} stop${a.stopsAway === 1 ? '' : 's'} away`)

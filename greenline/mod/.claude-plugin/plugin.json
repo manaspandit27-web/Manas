@@ -1,7 +1,7 @@
 {
   "name": "green-line",
   "version": "0.1.0",
-  "description": "Next Green Line C trains at Washington Square (to Government Center) and St. Mary's Street (to Cleveland Circle), in the status line.",
+  "description": "Next Green Line C trains at Washington Square and St. Mary's Street, and the 66 and 86 buses at Harvard's Science and Engineering Complex, in the status line.",
   "author": {
     "name": "Manas Pandit"
   },
@@ -20,11 +20,26 @@
       "default": 30,
       "required": false
     },
+    "alerts": {
+      "type": "boolean",
+      "title": "Alert when a train or bus is close",
+      "description": "Off, there are no toasts and no macOS notifications; the status line still shows the next arrivals.",
+      "default": true,
+      "required": false
+    },
     "alert_minutes": {
       "type": "number",
-      "title": "Alert when a train is this many minutes away",
-      "description": "Each train alerts once, at Washington Square (to Government Center) and St. Mary's Street (to Cleveland Circle).",
+      "title": "Alert when a train or bus is this many minutes away",
+      "description": "Each train or bus alerts once, at every stop the status line shows.",
       "default": 5,
+      "required": false
+    },
+    "place": {
+      "type": "string",
+      "title": "Which stops to show",
+      "description": "auto shows only the stop nearest this Mac (needs CoreLocationCLI). all shows every stop.",
+      "options": ["auto", "Washington Square", "St. Mary's Street", "SEC", "all"],
+      "default": "auto",
       "required": false
     },
     "desktop_notify": {
